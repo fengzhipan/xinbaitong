@@ -64,7 +64,7 @@
 
 <section class="wrap page-section">
   <h2>荣耀今日渠道价（HONOR）</h2>
-  <p class="page-lead">下面是本站报价单里 荣耀 当前价格最低的 12 款手机（同一型号多颜色只取一款），完整型号（含各内存、各颜色、各渠道）请在首页报价单里筛「荣耀」查看。</p>
+  <p class="page-lead">下面是本站报价单里 荣耀 当前价格最低的 12 个机型（同一机型只取最低的一个配置），完整型号（含各内存、各颜色、各渠道）请在首页报价单里筛「荣耀」查看。</p>
   <div id="brandTable" class="mini-table" data-brand="荣耀">
     <p class="mini-loading">正在读取今日报价…</p>
   </div>
@@ -136,12 +136,12 @@
       list = list.slice().sort(function (a, b) { return a.price - b.price; });
       var seen = {}, picked = [];
       for (var i = 0; i < list.length && picked.length < 12; i++) {
-        var key = list[i].name.replace(/[（(][^）)]*[）)]/g, '').replace(/(黑|白|蓝|红|金|银|灰|紫|绿|粉|橙|青|钛|星光|午夜|沙漠|原色|远峰|雅川|翡冷翠|冰川|酒红|曜石|雪域|晨曦|亮黑|雾蓝|橙红|砂色|芥末|薰衣草|石墨|奶油|樱花)/g, '').replace(/s+/g, '');
+        var key = String(list[i].name).split('-')[0];
         if (seen[key]) continue;
         seen[key] = 1; picked.push(list[i]);
       }
       var rows = picked.map(function (x) {
-        return '<div class="mini-row"><span class="mini-name">' + x.name + '</span>' +
+        return '<div class="mini-row"><span class="mini-name">' + String(x.name).split('-')[0] + '</span>' +
           '<span class="mini-tag">' + (x.tag || '全新') + '</span>' +
           '<span class="mini-price">¥' + money(x.price) + '</span></div>';
       }).join('');
