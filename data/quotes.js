@@ -21,9 +21,10 @@ window.QUOTES_DATA = {
   "updatedAt": "2026-12-18 04:55",
   "sample": false,
   "site": {
-    "phone": "17361593016",
-    "wechat": "扫码添加",
-    "address": "甘肃省兰州市",
+    "contact": "冯治攀",
+    "phone": "18194303339",
+    "wechat": "18194303339",
+    "address": "兰州市城关区金昌路31号华洋大厦一楼10号",
     "hours": "09:00 - 21:00"
   },
   "items": [
