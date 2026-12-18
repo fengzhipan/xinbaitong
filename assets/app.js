@@ -62,7 +62,7 @@
     list.forEach(function (v) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'chip' + (state[key] === (allLabel ? '全部' : v) ? ' active' : '');
+      b.className = 'chip' + ((v === '全部' ? state[key] === '全部' : state[key] === v) ? ' active' : '');
       var label = v === '全部' ? '全部' : v;
       var cnt = v === '全部' ? ITEMS.length : ITEMS.filter(function (it) { return it[key] === v; }).length;
       b.innerHTML = label + '<span class="cnt">' + cnt + '</span>';
