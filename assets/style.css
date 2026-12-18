@@ -351,3 +351,49 @@ body {
   .about-list b { min-width: 96px; }
 }
 
+
+/* ---------- 内容页（服务 / 门店 / 品牌落地页） ---------- */
+.page-head { background: #fff; border-bottom: 1px solid var(--line); padding: 26px 0 22px; }
+.crumb { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: #E8590C; }
+.page-head h1 { margin: 0 0 8px; font-size: 25px; color: var(--ink); letter-spacing: .2px; }
+.page-sub { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.page-meta { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.page-meta b { color: #E8590C; }
+.page-section { padding: 26px 0 8px; }
+.page-section h2 { margin: 0 0 12px; font-size: 19px; color: var(--ink); }
+.page-h3 { margin: 18px 0 8px; font-size: 15px; color: var(--ink); }
+.page-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.9; color: var(--text); }
+.page-lead { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.page-points { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 8px; }
+.page-points li { position: relative; font-size: 14px; line-height: 1.8; color: var(--text); padding-left: 18px; }
+.page-points li::before { content: "·"; position: absolute; left: 6px; top: 0; color: #E8590C; font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+.card p { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+.mini-table { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.mini-loading { margin: 0; padding: 16px 18px; font-size: 13.5px; color: var(--muted); }
+.mini-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.mini-row:last-of-type { border-bottom: 0; }
+.mini-name { font-size: 13.5px; color: var(--text); word-break: break-all; }
+.mini-tag { font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.mini-price { font-size: 14.5px; font-weight: 700; color: #D93025; white-space: nowrap; }
+.mini-more { margin: 0; padding: 12px 16px; font-size: 13px; background: #f7fafd; }
+.mini-more a { color: #0B3B6F; text-decoration: none; }
+.page-cta { background: #0B3B6F; color: #dbe9f6; padding: 28px 0; margin-top: 26px; }
+.page-cta h2 { margin: 0 0 8px; font-size: 18px; color: #fff; }
+.page-cta p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.8; }
+.page-cta .btn { color: #0B3B6F; background: #fff; border-color: #fff; }
+.page-cta .btn.primary { background: #E8590C; color: #fff; border-color: #E8590C; }
+.foot-nav { margin: 10px 0 8px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot-nav a { color: #a9c6de; text-decoration: none; font-size: 12.5px; }
+.foot-nav a:hover { color: #fff; }
+
+@media (max-width: 720px) {
+  .page-head { padding: 18px 0 16px; }
+  .page-head h1 { font-size: 20px; }
+  .mini-row { grid-template-columns: 1fr auto; row-gap: 2px; }
+  .mini-tag { grid-column: 1; }
+}
