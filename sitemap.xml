@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://xinbaitong.cn/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://xinbaitong.cn/rules.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  <url><loc>https://xinbaitong.cn/</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://xinbaitong.cn/service.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/area.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/rules.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/apple.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/huawei.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/honor.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/xiaomi.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/vivo.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://xinbaitong.cn/brand/oppo.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
