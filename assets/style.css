@@ -292,7 +292,7 @@ body {
 @media (max-width: 720px) {
   :root { --head-h: 58px; }
   .wrap { width: calc(100% - 20px); }
-  .logo-h { height: 34px; }
+  .logo-h { height: 38px; }
   .brand-text small { display: none; }
   .head-call { padding: 6px 10px; font-size: 12px; }
 
