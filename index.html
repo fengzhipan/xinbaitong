@@ -34,42 +34,62 @@
       <a href="#about">关于我们</a>
       <a href="#contact">联系我们</a>
     </nav>
+    <a class="head-call" id="headCall" href="#contact">电话询价</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>手机渠道报价 <em>每日更新</em></h1>
-      <p class="lede">兰州市新佰通通讯渠道报价：苹果、华为、荣耀、小米、vivo、OPPO 等主流品牌手机、平板与配件。本站仅展示报价与联系方式，不提供线上下单与收款，成交以电话 / 微信咨询确认为准。</p>
-      <div class="hero-meta">
-        <span id="updatedAt">报价更新：--</span>
-        <span class="dot">·</span>
-        <span id="totalCount">共 -- 个型号</span>
-      </div>
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="搜索型号，如：18Pro 256 黑 / Mate70 / 平板" autocomplete="off" aria-label="搜索型号">
-        <button id="clearSearch" type="button" aria-label="清空搜索" hidden>✕</button>
-      </div>
-      <div class="hero-actions">
-        <a class="btn primary" href="#quotes">查看今日报价</a>
-        <a class="btn ghost" id="heroCall" href="#contact">联系咨询</a>
-      </div>
-      <ul class="hero-points">
-        <li>报价每日更新，当日有效</li>
-        <li>仅展示报价 · 本站不在线成交收款</li>
-        <li>原封 / 激活 可按需选择，1 台起询</li>
-      </ul>
-    </div>
-  </section>
-
   <section id="quotes" class="quotes">
     <div class="wrap">
-      <div class="filters">
+
+      <div class="sheet-head">
+        <div class="sheet-title">
+          <h1><span id="sheetDate">今日</span>报价单</h1>
+          <p class="sheet-sub">
+            <span id="updatedAt">更新 —</span>
+            <span class="sep">·</span>
+            <span id="totalCount">共 — 个型号</span>
+            <span class="sep">·</span>
+            <span>价格为渠道参考价，以门店当日确认为准</span>
+          </p>
+        </div>
+        <div class="sheet-tools">
+          <div class="search-box">
+            <input id="search" type="search" placeholder="搜型号：如 17Pro 256 黑 · Mate80 · 平板（空格分词）" autocomplete="off" aria-label="搜索型号">
+            <button id="clearSearch" type="button" aria-label="清空搜索" hidden>✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="toolbar">
         <div class="filter-row" id="brandFilters" role="group" aria-label="品牌筛选"></div>
-        <div class="filter-row" id="catFilters" role="group" aria-label="分类筛选"></div>
-        <div class="filter-row" id="tagFilters" role="group" aria-label="渠道筛选"></div>
+        <div class="filter-row sub" id="subFilters" role="group" aria-label="分类筛选"></div>
+        <div class="opts">
+          <div class="price-range" role="group" aria-label="价格区间">
+            <span class="opt-label">价格</span>
+            <button class="pchip" type="button" data-min="0" data-max="999">0-999</button>
+            <button class="pchip" type="button" data-min="1000" data-max="1999">1000-1999</button>
+            <button class="pchip" type="button" data-min="2000" data-max="2999">2000-2999</button>
+            <button class="pchip" type="button" data-min="3000" data-max="3999">3000-3999</button>
+            <button class="pchip" type="button" data-min="4000" data-max="999999">4000以上</button>
+            <span class="minmax">
+              <input id="minPrice" type="number" inputmode="numeric" placeholder="最低" aria-label="最低价格">
+              <i>—</i>
+              <input id="maxPrice" type="number" inputmode="numeric" placeholder="最高" aria-label="最高价格">
+            </span>
+          </div>
+          <div class="sort-wrap">
+            <label class="opt-label" for="sortBy">排序</label>
+            <select id="sortBy">
+              <option value="default">默认（按品牌）</option>
+              <option value="priceAsc">价格从低到高</option>
+              <option value="priceDesc">价格从高到低</option>
+              <option value="nameAsc">型号 A-Z</option>
+            </select>
+            <button class="tchip" type="button" id="lowestOnly">只看同款最低价</button>
+            <button class="tchip reset" type="button" id="resetAll">重置</button>
+          </div>
+        </div>
       </div>
 
       <div class="result-bar">
@@ -77,42 +97,20 @@
         <span id="sampleNotice" class="sample-notice" hidden></span>
       </div>
 
-      <div id="quoteGrid" class="grid"></div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-cols" aria-hidden="true">
+          <span class="c-name">型号 / 规格</span>
+          <span class="c-tag">渠道</span>
+          <span class="c-price">价格</span>
+          <span class="c-act">询价</span>
+        </div>
+        <div id="quoteList"></div>
+      </div>
 
       <div class="more-wrap">
         <button id="loadMore" class="btn more" type="button" hidden>加载更多 ↓</button>
-        <p id="empty" class="empty" hidden>没有找到匹配的型号，换个关键词试试。</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>联系我们</h2>
-      <p class="contact-sub">看清型号、颜色、版本后，电话或微信联系我们确认当日价格与库存。</p>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <span class="c-label">联系人</span>
-          <strong id="contactName">—</strong>
-        </div>
-        <div class="contact-card">
-          <span class="c-label">电话</span>
-          <strong id="contactPhone">—</strong>
-          <a class="btn small" id="callBtn" href="#">拨打电话</a>
-        </div>
-        <div class="contact-card">
-          <span class="c-label">微信</span>
-          <strong id="contactWechat">—</strong>
-          <button class="btn small" id="copyWechat" type="button">复制微信号</button>
-        </div>
-        <div class="contact-card">
-          <span class="c-label">地址</span>
-          <strong id="contactAddress">—</strong>
-        </div>
-        <div class="contact-card">
-          <span class="c-label">营业时间</span>
-          <strong id="contactHours">—</strong>
-        </div>
+        <p id="empty" class="empty" hidden>没有找到匹配的型号，换个关键词试试，或直接打电话问我们。</p>
+        <div id="sentinel" class="sentinel"></div>
       </div>
     </div>
   </section>
@@ -150,6 +148,37 @@
         <dt>可以发外地吗？</dt>
         <dd>可以。兰州市内可同城配送，外地默认顺丰发货，运费与保价按实际情况沟通。</dd>
       </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>联系我们</h2>
+      <p class="contact-sub">看清型号、颜色、版本后，电话或微信联系我们确认当日价格与库存。</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="c-label">联系人</span>
+          <strong id="contactName">—</strong>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">电话</span>
+          <strong id="contactPhone">—</strong>
+          <a class="btn small" id="callBtn" href="#">拨打电话</a>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">微信</span>
+          <strong id="contactWechat">—</strong>
+          <button class="btn small" id="copyWechat" type="button">复制微信号</button>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">地址</span>
+          <strong id="contactAddress">—</strong>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">营业时间</span>
+          <strong id="contactHours">—</strong>
+        </div>
+      </div>
     </div>
   </section>
 </main>
