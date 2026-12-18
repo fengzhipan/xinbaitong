@@ -13,7 +13,11 @@ const REPO = 'fengzhipan/xinbaitong';
 const BRANCH = 'main';
 const TOKEN_FILE = 'C:\\Users\\Administrator\\.xinbaitong\\gh_token.txt';
 
-const files = process.argv.slice(2).length ? process.argv.slice(2) : ['data/quotes.js'];
+const files = (process.argv.slice(2).length ? process.argv.slice(2) : ['data/quotes.js']).slice();
+/* 报价数据要同时发布 JS 版（网站用）和 JSON 版（小程序启动时拉取用） */
+if (files.indexOf('data/quotes.js') >= 0 && files.indexOf('data/quotes.json') < 0) {
+  files.push('data/quotes.json');
+}
 const token = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 const headers = {
   Authorization: 'Bearer ' + token,
