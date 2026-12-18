@@ -17,8 +17,9 @@
   function fillContact() {
     var phone = (SITE.phone || '').trim();
     var wechat = (SITE.wechat || '').trim();
+    if ($('contactName')) { $('contactName').textContent = SITE.contact || '待填写'; }
     $('contactPhone').textContent = phone || '待填写';
-    $('contactWechat').textContent = wechat || '待填写';
+    $('contactWechat').textContent = wechat ? (wechat === phone ? wechat + '（微信同号）' : wechat) : '待填写';
     $('contactAddress').textContent = SITE.address || '待填写';
     $('contactHours').textContent = SITE.hours || '待填写';
 
