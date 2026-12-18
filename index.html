@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兰州市新佰通通讯 · 手机渠道报价（每日更新）</title>
+  <meta name="description" content="兰州市新佰通通讯 · 手机渠道报价，每日更新：苹果、华为、荣耀、小米、vivo、OPPO 等主流品牌手机、平板与配件渠道报价。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312384f'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E佰%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="logo">佰</span>
+      <span class="brand-text">
+        <strong>兰州市新佰通通讯</strong>
+        <small>手机渠道报价 · 每日更新</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#quotes">今日报价</a>
+      <a href="rules.html">报价规则</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>手机渠道报价 <em>每日更新</em></h1>
+      <p class="lede">兰州市新佰通通讯渠道报价：苹果、华为、荣耀、小米、vivo、OPPO 等主流品牌手机、平板与配件。本站仅展示报价与联系方式，不提供线上下单与收款，成交以电话 / 微信咨询确认为准。</p>
+      <div class="hero-meta">
+        <span id="updatedAt">报价更新：--</span>
+        <span class="dot">·</span>
+        <span id="totalCount">共 -- 个型号</span>
+      </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="搜索型号，如：18Pro 256 黑 / Mate70 / 平板" autocomplete="off" aria-label="搜索型号">
+        <button id="clearSearch" type="button" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#quotes">查看今日报价</a>
+        <a class="btn ghost" id="heroCall" href="#contact">联系咨询</a>
+      </div>
+      <ul class="hero-points">
+        <li>报价每日更新，当日有效</li>
+        <li>仅展示报价 · 本站不在线成交收款</li>
+        <li>原封 / 激活 可按需选择，1 台起询</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quotes" class="quotes">
+    <div class="wrap">
+      <div class="filters">
+        <div class="filter-row" id="brandFilters" role="group" aria-label="品牌筛选"></div>
+        <div class="filter-row" id="catFilters" role="group" aria-label="分类筛选"></div>
+        <div class="filter-row" id="tagFilters" role="group" aria-label="渠道筛选"></div>
+      </div>
+
+      <div class="result-bar">
+        <span id="resultInfo"></span>
+        <span id="sampleNotice" class="sample-notice" hidden></span>
+      </div>
+
+      <div id="quoteGrid" class="grid"></div>
+
+      <div class="more-wrap">
+        <button id="loadMore" class="btn more" type="button" hidden>加载更多 ↓</button>
+        <p id="empty" class="empty" hidden>没有找到匹配的型号，换个关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>联系我们</h2>
+      <p class="contact-sub">看清型号、颜色、版本后，电话或微信联系我们确认当日价格与库存。</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="c-label">电话</span>
+          <strong id="contactPhone">—</strong>
+          <a class="btn small" id="callBtn" href="#">拨打电话</a>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">微信</span>
+          <strong id="contactWechat">—</strong>
+          <button class="btn small" id="copyWechat" type="button">复制微信号</button>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">地址</span>
+          <strong id="contactAddress">—</strong>
+        </div>
+        <div class="contact-card">
+          <span class="c-label">营业时间</span>
+          <strong id="contactHours">—</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">兰州市新佰通通讯</p>
+    <p class="foot-note">本站仅展示手机渠道报价与联系方式，不提供线上下单与收款服务。报价当日有效，成交价格以电话 / 微信咨询确认为准。</p>
+    <p class="foot-copy">© <span id="year"></span> 兰州市新佰通通讯 · xinbaitong.cn</p>
+  </div>
+</footer>
+
+<script src="data/quotes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
