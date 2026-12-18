@@ -42,7 +42,7 @@ body {
 .header-inner { display: flex; align-items: center; gap: 16px; height: var(--head-h); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: 0 0 auto; }
 .logo { display: block; width: 38px; height: 38px; border-radius: 10px; object-fit: contain; }
-.logo-h { display: block; height: 38px; width: auto; flex: 0 0 auto; }
+.logo-h { display: block; height: 46px; width: auto; flex: 0 0 auto; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text strong { font-size: 17px; letter-spacing: .5px; }
 .brand-text small { font-size: 11px; color: var(--muted); }
@@ -292,7 +292,7 @@ body {
 @media (max-width: 720px) {
   :root { --head-h: 58px; }
   .wrap { width: calc(100% - 20px); }
-  .logo-h { height: 32px; }
+  .logo-h { height: 34px; }
   .brand-text small { display: none; }
   .head-call { padding: 6px 10px; font-size: 12px; }
 
