@@ -16,13 +16,25 @@ assets/app.js       前端渲染逻辑（读 data/quotes.js）
 data/quotes.js      ★ 每日报价数据（日常只改这一个文件）
 ```
 
-## 每天怎么更新报价（两种方式任选）
+## 每天怎么更新报价（推荐：脚本自动，勿手改）
 
-### 方式 A：直接在 GitHub 网页上改（最简单）
+每天 11:00 由定时任务自动执行：读会员会话 → 抓八方全量 → 清洗归一 → 写 `data/quotes.js` + `data/quotes.json` → 推送 GitHub → Cloudflare Pages 1 分钟内生效。
 
-1. 打开 `data/quotes.js`，点右上角铅笔图标 **Edit**。
-2. 改 `updatedAt` 为当天日期时间，例如 `"2026-12-19 09:30"`。
-3. 在 `items` 里按格式增删改报价，例如：
+### 手动补跑（异常时）
+
+```
+node _bftx_login.js --check          # 判断会话是否还是会员态
+node _bftx_login.js --start          # 拉会话 + 下载验证码图，读图后
+node _bftx_login.js --sign 1234      # 提交验证码完成登录
+node _scrape_bftx.js                 # 抓取并写数据（非会员态会直接中止）
+node _push.js data/quotes.js         # 推送（自动带上 quotes.json）
+```
+
+### 方式 C：应急直接改数据文件
+
+1. 打开 `data/quotes.js`，点铅笔图标 **Edit**。
+2. 改 `updatedAt` 为当天日期时间，例如 `"2026-12-19 11:05"`。
+3. 按格式增删改报价，例如：
 
    ```js
    {"brand":"苹果","cat":"手机","name":"苹果18Pro 256GB 黑色","price":9340,"tag":"原封"},
@@ -31,7 +43,7 @@ data/quotes.js      ★ 每日报价数据（日常只改这一个文件）
 4. 点右上角 **Commit changes…** 保存（直接提交到 `main`）。
 5. Cloudflare Pages 监听到 `main` 有新提交会自动重新发布，约 1 分钟后生效。
 
-### 方式 B：本地改完再上传
+### 方式 D：本地改完再上传
 
 自己用编辑器改 `data/quotes.js` 后，在 GitHub 页面 `Add file → Upload files` 上传同名文件覆盖，提交即可。
 
@@ -57,7 +69,9 @@ data/quotes.js      ★ 每日报价数据（日常只改这一个文件）
 
 ## 当前数据
 
-- 2026-12-18 从 WNSM.store 的公开报价（`/api/products`）同步：2271 条有价格的型号（原封 2195、激活 69、国补 7；缺货无价格的 94 条已排除）。
+- 数据源：**兰州八方**（`http://www.lzbftx.vip/quoteList.action`），以**会员账号**登录后抓取会员价（比游客价低约 80 元）。脚本：`_bftx_login.js`（两段式登录，验证码读图）+ `_scrape_bftx.js`（全量抓取并归一品牌/分类/渠道，剔除带 `*` 的缺货停报）。
+- 更新节奏：每天 **11:00** 抓价并推送（定时任务），**12:00** 生成苹果 / 华为两张 xlsx 发到微信「文件传输助手」。
+- 当前量级：约 2270+ 条在售型号（苹果约 234、华为约 659、荣耀约 274、小米约 682 等）。
 - 联系方式：兰州市新佰通通讯，联系人 冯治攀，电话 18194303339，微信同号。
 
 ## 部署（Cloudflare Pages）
