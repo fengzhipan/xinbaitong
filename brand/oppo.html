@@ -63,7 +63,7 @@
 
 <section class="wrap page-section">
   <h2>OPPO今日渠道价（OPPO）</h2>
-  <p class="page-lead">下面是本站报价单里 OPPO 当前价格最低的 12 个型号，完整型号（含各内存、各颜色、各渠道）请在首页报价单里筛「OPPO」查看。</p>
+  <p class="page-lead">下面是本站报价单里 OPPO 当前价格最低的 12 款手机（同一型号多颜色只取一款），完整型号（含各内存、各颜色、各渠道）请在首页报价单里筛「OPPO」查看。</p>
   <div id="brandTable" class="mini-table" data-brand="OPPO">
     <p class="mini-loading">正在读取今日报价…</p>
   </div>
@@ -127,16 +127,24 @@
   fetch('/data/quotes.json?t=' + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      var list = (d.items || []).filter(function (x) { return x.brand === brand; });
-      document.getElementById('brandCount').textContent = list.length;
+      var all = (d.items || []).filter(function (x) { return x.brand === brand; });
+      var phones = all.filter(function (x) { return x.cat === '手机'; });
+      var list = phones.length >= 8 ? phones : all;
+      document.getElementById('brandCount').textContent = all.length;
       document.getElementById('brandTime').textContent = d.updatedAt || '';
-      list.sort(function (a, b) { return a.price - b.price; });
-      var rows = list.slice(0, 12).map(function (x) {
+      list = list.slice().sort(function (a, b) { return a.price - b.price; });
+      var seen = {}, picked = [];
+      for (var i = 0; i < list.length && picked.length < 12; i++) {
+        var key = list[i].name.replace(/[（(][^）)]*[）)]/g, '').replace(/(黑|白|蓝|红|金|银|灰|紫|绿|粉|橙|青|钛|星光|午夜|沙漠|原色|远峰|雅川|翡冷翠|冰川|酒红|曜石|雪域|晨曦|亮黑|雾蓝|橙红|砂色|芥末|薰衣草|石墨|奶油|樱花)/g, '').replace(/s+/g, '');
+        if (seen[key]) continue;
+        seen[key] = 1; picked.push(list[i]);
+      }
+      var rows = picked.map(function (x) {
         return '<div class="mini-row"><span class="mini-name">' + x.name + '</span>' +
-          '<span class="mini-tag">' + (x.tag || '—') + '</span>' +
+          '<span class="mini-tag">' + (x.tag || '全新') + '</span>' +
           '<span class="mini-price">¥' + money(x.price) + '</span></div>';
       }).join('');
-      box.innerHTML = rows + '<p class="mini-more"><a href="/">在完整报价单里查看全部 ' + list.length + ' 个型号 →</a></p>';
+      box.innerHTML = rows + '<p class="mini-more"><a href="/">在完整报价单里查看全部 ' + all.length + ' 个型号 →</a></p>';
     })
     .catch(function () {
       box.innerHTML = '<p class="mini-loading">报价读取失败，请刷新，或直接电话 18194303339 问价。</p>';
