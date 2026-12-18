@@ -100,7 +100,16 @@ async function main() {
     '\n  ]\n};\n';
 
   fs.writeFileSync(DATA_FILE, header + body, 'utf8');
-  console.log('OK 报价已更新：' + items.length + ' 条，数据时间 ' + updatedAt);
+
+  /* 同一份数据再输出一份静态 JSON，给小程序启动时拉取（发版一次，长期自动同步） */
+  const jsonFile = path.join(ROOT, 'data', 'quotes.json');
+  fs.writeFileSync(
+    jsonFile,
+    JSON.stringify({ updatedAt: updatedAt, sample: false, site: site, count: items.length, items: items }),
+    'utf8'
+  );
+
+  console.log('OK 报价已更新：' + items.length + ' 条，数据时间 ' + updatedAt + '（已同步 data/quotes.json）');
 }
 
 main().catch((e) => {
