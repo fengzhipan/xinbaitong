@@ -160,6 +160,7 @@ body {
 }
 .c-label { font-size: 12px; color: var(--muted); }
 .contact-card strong { font-size: 17px; color: var(--ink); word-break: break-all; }
+.contact-card .qr { width: 168px; max-width: 100%; height: auto; margin-top: 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 
 /* ---------- footer ---------- */
 .site-footer { background: #0e2f43; color: #9dbdd1; padding: 26px 0 30px; font-size: 13px; }
