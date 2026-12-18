@@ -30,7 +30,8 @@
       $('callBtn').href = '#contact';
       $('heroCall').href = '#contact';
     }
-    if (!wechat) { $('copyWechat').disabled = true; }
+    var cw = $('copyWechat');
+    if (cw && !wechat) { cw.disabled = true; }
   }
 
   // ---------- 顶部信息 ----------
@@ -135,7 +136,7 @@
       '<div class="q-meta"><span>更新 ' + esc(DATA.updatedAt || '') + '</span><span>1 台起询</span><span>报价不含税</span></div>' +
       '<div class="q-actions">' +
         '<a class="ask" href="' + tel + '">电话咨询</a>' +
-        '<button type="button" data-wechat="' + esc(SITE.wechat || '') + '">复制微信</button>' +
+        '<button type="button" data-wechat="' + esc(SITE.wechat || '') + '">微信咨询</button>' +
       '</div>';
     return el;
   }
@@ -184,7 +185,13 @@
       var btn = e.target.closest ? e.target.closest('[data-wechat]') : null;
       if (!btn) return;
       var wx = btn.getAttribute('data-wechat') || '';
-      if (!wx) { alert('微信号还未填写，请先查看页面底部「联系我们」'); return; }
+      if (!wx || wx.indexOf('扫码') !== -1) {
+        // 没有微信号（用二维码）：跳到页面底部「联系我们」看二维码
+        var c = document.getElementById('contact');
+        if (c) { c.scrollIntoView({ behavior: 'smooth' }); }
+        toast('请扫描页面底部「联系我们」里的微信二维码');
+        return;
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(wx).then(function () { toast('微信号已复制：' + wx); }, function () { toast('微信号：' + wx); });
       } else {
