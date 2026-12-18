@@ -1,17 +1,20 @@
 # 兰州市新佰通通讯 · 手机渠道报价网站
 
-- 域名：**xinbaitong.cn**（阿里云购买，Cloudflare 解析 + Cloudflare Pages 托管）
-- 代码仓库：GitHub `fengzhipan/xinbaitong`（`main` 分支）
+- 域名：**xinbaitong.cn**（也可访问 www.xinbaitong.cn；阿里云购买，Cloudflare 解析 + Cloudflare Pages 托管）
+- 代码仓库：GitHub `fengzhipan/xinbaitong`（`main` 分支）→ 已连接 Cloudflare Pages，提交后自动部署
 - 技术：纯静态 HTML + CSS + 原生 JavaScript，**不用 WordPress**，无后端、无构建步骤
 
 ## 目录结构
 
 ```
-index.html         首页（今日报价：筛选、搜索、报价卡片、联系我们）
-rules.html         报价规则页
-assets/style.css   样式
-assets/app.js      前端渲染逻辑（读 data/quotes.js）
-data/quotes.js     ★ 每日报价数据（日常只改这一个文件）
+index.html          首页（今日报价：筛选、搜索、报价卡片、联系我们二维码）
+rules.html          报价规则页
+404.html            404 页面
+robots.txt          搜索引擎抓取允许
+assets/style.css    样式
+assets/app.js       前端渲染逻辑（读 data/quotes.js）
+assets/qr-wechat.jpg 微信二维码（联系我们里显示）
+data/quotes.js      ★ 每日报价数据（日常只改这一个文件）
 ```
 
 ## 每天怎么更新报价（两种方式任选）
@@ -23,7 +26,7 @@ data/quotes.js     ★ 每日报价数据（日常只改这一个文件）
 3. 在 `items` 里按格式增删改报价，例如：
 
    ```js
-   { "brand": "苹果", "cat": "手机", "name": "苹果18Pro 256GB 黑色", "price": 9340, "tag": "原封", "isNew": true },
+   {"brand":"苹果","cat":"手机","name":"苹果18Pro 256GB 黑色","price":9340,"tag":"原封"},
    ```
 
 4. 点右上角 **Commit changes…** 保存（直接提交到 `main`）。
@@ -38,27 +41,30 @@ data/quotes.js     ★ 每日报价数据（日常只改这一个文件）
 | 字段 | 说明 |
 | --- | --- |
 | `updatedAt` | 报价更新时间，显示在顶部「报价更新：…」 |
-| `sample` | `true` 时页面顶部显示「示例数据」提示；换成真实报价后改成 `false` |
-| `site.phone` | 联系电话（显示在「联系我们」，卡片「电话咨询」自动拨号） |
-| `site.wechat` | 微信号（卡片「复制微信」、联系我们「复制微信号」） |
-| `site.address` | 地址（例如：兰州市城关区 xx 路 xx 号） |
-| `site.hours` | 营业时间（例如：09:00 - 19:00） |
-| `items[].brand` | 品牌：苹果 / 华为 / 荣耀 / 小米 / vivo / OPPO / 一加 / 三星 / 大疆 / 其他 |
-| `items[].cat` | 分类：手机 / 平板 / 手表/穿戴 / 耳机/音响 / 配件 |
+| `sample` | `true` 时页面顶部显示「示例数据」提示；真实报价为 `false` |
+| `site.phone` | 联系电话：`17361593016`（显示在「联系我们」，卡片「电话咨询」自动拨号） |
+| `site.wechat` | 填 `扫码添加` 时卡片上的「微信咨询」会跳到页面底部二维码；填真实微信号时「微信咨询」会复制微信号 |
+| `site.address` | 地址：甘肃省兰州市 |
+| `site.hours` | 营业时间：09:00 - 21:00 |
+| `items[].brand` | 品牌：苹果 / 华为 / 荣耀 / 小米 / vivo / OPPO / 摩托罗拉 / 三星 / 大疆 / 小度 … |
+| `items[].cat` | 分类：手机 / 平板 / 手表/穿戴 / 耳机/音响 / 配件 / 电脑 / 智能/生态 |
 | `items[].name` | 型号全称（容量、颜色、版本写清楚） |
 | `items[].price` | 纯数字价格（不要带 ￥ 和逗号） |
-| `items[].tag` | 渠道：`原封` 或 `激活`（可省略） |
-| `items[].isNew` / `items[].hot` | 可选，`true` 时卡片会显示「新款」/「热销」标记 |
+| `items[].tag` | 渠道：`原封` / `激活` / `国补`，可留空 `""` |
+| `items[].isNew` / `items[].hot` | 可选，`true` 时卡片显示「新款」/「热销」标记 |
 
-> 注意：每条报价用 `{ }` 包住，条目之间用英文逗号 `,` 隔开，最后一条后面不要加逗号；引号必须是英文双引号 `"`。
+> 注意：每条报价用 `{ }` 包住，条目之间用英文逗号 `,` 隔开，最后一条后面不要逗号；引号必须是英文双引号 `"`。
+
+## 当前数据
+
+- 2026-12-18 从 WNSM.store 的公开报价（`/api/products`）同步：2271 条有价格的型号（原封 2195、激活 69、国补 7；缺货无价格的 94 条已排除）。
+- 微信二维码 `assets/qr-wechat.jpg` 与电话沿用原站点联系方式。
 
 ## 部署（Cloudflare Pages）
 
-- 仓库 `main` 分支已连接到 Cloudflare Pages 项目，提交代码后自动部署。
-- 自定义域名：`xinbaitong.cn`（在 Cloudflare 账户 `742909357@qq.com` 的 zone `xinbaitong.cn` 下）。
+- 仓库 `main` 分支已连接到 Cloudflare Pages 项目 `xinbaitong`，提交代码后自动部署。
+- 自定义域名：`xinbaitong.cn`（主）、`www.xinbaitong.cn`；Cloudflare 账户 `742909357@qq.com`，zone `xinbaitong.cn`。
 
 ## 本地预览
 
 直接用浏览器双击打开 `index.html` 即可（无需服务器）。
-
-修改 `assets/app.js` / `assets/style.css` 后建议在浏览器按 `Ctrl + F5` 强制刷新。
