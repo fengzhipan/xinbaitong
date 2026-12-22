@@ -1,10 +1,10 @@
 /* 新佰通通讯 · 每日渠道报价单
  * 数据来源：门店渠道当日行情
- * 更新时间：2026-12-22 11:03
+ * 更新时间：2026-12-22 11:05
  * 说明：价格为渠道参考价，现货与最终成交价以门店当日确认为准。
  */
 window.QUOTES_DATA = {
-  "updatedAt": "2026-12-22 11:03",
+  "updatedAt": "2026-12-22 11:05",
   "sample": false,
   "site": {"contact":"冯治攀","phone":"18194303339","wechat":"18194303339","address":"兰州市城关区华德大厦2楼B03","hours":"09:00 - 21:00"},
   "items": [
@@ -194,7 +194,7 @@ window.QUOTES_DATA = {
     {"brand":"华为","cat":"手机","name":"华为nova15-256G零度白","price":2000,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"华为畅享90plus-256G星海蓝","price":1530,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"华为nova15-512G带感绿","price":2220,"tag":"原封"},
-    {"brand":"华为","cat":"手机","name":"华为畅享90plus-256G星空黑","price":1520,"tag":"原封"},
+    {"brand":"华为","cat":"手机","name":"华为畅享90plus-256G星空黑","price":1530,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"华为nova15-512G好搭紫","price":2300,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"华为畅享90plus-256G羽沙白","price":1510,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"华为nova15-512G幻夜黑","price":2300,"tag":"原封"},
