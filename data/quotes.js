@@ -1,10 +1,10 @@
 /* 新佰通通讯 · 每日渠道报价单
  * 数据来源：门店渠道当日行情
- * 更新时间：2027-01-01 10:54
+ * 更新时间：2027-01-01 11:09
  * 说明：价格为渠道参考价，现货与最终成交价以门店当日确认为准。
  */
 window.QUOTES_DATA = {
-  "updatedAt": "2027-01-01 10:54",
+  "updatedAt": "2027-01-01 11:09",
   "sample": false,
   "site": {"contact":"冯治攀","phone":"18194303339","wechat":"18194303339","address":"兰州市城关区华德大厦2楼B03","hours":"09:00 - 21:00"},
   "items": [
@@ -376,7 +376,7 @@ window.QUOTES_DATA = {
     {"brand":"华为","cat":"手机","name":"Mate70Pro 12+512GB雪域白原封-省外","price":3800,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"MateX8 12GB+512GB 紫金锦-省外","price":14600,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Mate70Pro 12+512GB曜石黑原封-省外","price":3950,"tag":"原封"},
-    {"brand":"华为","cat":"手机","name":"MateX8 典藏版 16GB+512GB 苍穹黑-省外","price":16480,"tag":"原封"},
+    {"brand":"华为","cat":"手机","name":"MateX8 典藏版 16GB+512GB 苍穹黑-省外","price":16500,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Pura70-12GB+512GB5G原封雪域白(北斗版)-省外","price":3280,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"MateX8 典藏版 16GB+512GB 丹霞锦-省外","price":16000,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Pura70-12GB+512GB5G原封羽砂黑(北斗版)-省外","price":3280,"tag":"原封"},
@@ -410,7 +410,7 @@ window.QUOTES_DATA = {
     {"brand":"华为","cat":"手机","name":"Pura X Max12+256GB 原封零度白-省外","price":9950,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Mate80 16GB+512GB 云杉绿原封-省外","price":4680,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Pura X Max12+512GB 原封波尔多红-省外","price":11270,"tag":"原封"},
-    {"brand":"华为","cat":"手机","name":"Mate80 16GB+512GB 曜石黑原封-省外","price":4950,"tag":"原封"},
+    {"brand":"华为","cat":"手机","name":"Mate80 16GB+512GB 曜石黑原封-省外","price":4960,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Pura X Max12+512GB 原封幻夜黑-省外","price":10620,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Mate80Pro 12GB+256GB 曜石黑原封-省外","price":5130,"tag":"原封"},
     {"brand":"华为","cat":"手机","name":"Pura X Max12+512GB 原封活力橙-省外","price":10780,"tag":"原封"},
